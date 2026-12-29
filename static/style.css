@@ -1,0 +1,301 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080f1a;
+    --card: #121e2d;
+    --text: #ffffff;
+    --muted: #a8b5c7;
+    --accent: #22e6a0;
+    --button-text: #080f1a;
+    --border: #304056;
+    --input: #1c293b;
+}
+
+/* Light Theme */
+
+body.light {
+    --bg: #f0fdf4;
+    --card: #ffffff;
+    --text: #14251c;
+    --muted: #475569;
+    --accent: #15803d;
+    --button-text: #ffffff;
+    --border: #cbd5e1;
+    --input: #f1f5f9;
+}
+
+/* Neon Theme */
+
+body.neon {
+    --bg: #0e0520;
+    --card: #1d1035;
+    --text: #ffffff;
+    --muted: #c4b5fd;
+    --accent: #c084fc;
+    --button-text: #160b29;
+    --border: #7542a8;
+    --input: #291844;
+}
+
+/* Main Body */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    transition: background 0.3s, color 0.3s;
+}
+
+header {
+    padding: 30px 15px;
+}
+
+h1 {
+    color: var(--accent);
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 0 0 10px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 23px;
+}
+
+p {
+    color: var(--muted);
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 30px #00000020;
+}
+
+.achievement-card {
+    grid-column: 1 / -1;
+}
+
+/* Timer */
+
+#timer {
+    font-size: clamp(48px, 10vw, 82px);
+    font-weight: bold;
+    color: var(--accent);
+    margin: 30px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+progress {
+    width: 90%;
+    height: 10px;
+    margin-bottom: 25px;
+    accent-color: var(--accent);
+}
+
+#sessions {
+    color: var(--accent);
+}
+
+/* Buttons */
+
+button {
+    background: var(--accent);
+    color: var(--button-text);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.modes button,
+.theme-panel button {
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.theme-panel {
+    margin-top: 20px;
+}
+
+/* Subjects */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.subject {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+}
+
+.subject:hover {
+    border-color: var(--accent);
+}
+
+.subject:has(input:checked) {
+    border-color: var(--accent);
+}
+
+.subject input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+/* Study Planner */
+
+#studyMinutes {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+#studyMinutes:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.generate-btn {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.plan-item {
+    background: var(--input);
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    text-align: left;
+}
+
+#studyPlan {
+    margin-top: 15px;
+}
+
+/* Achievement Badges */
+
+#achievements {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.achievement {
+    background: var(--input);
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    opacity: 0.65;
+}
+
+.achievement.unlocked {
+    border-color: var(--accent);
+    opacity: 1;
+}
+
+.badge-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.badge-name {
+    font-weight: bold;
+}
+
+.badge-status {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Footer */
+
+footer {
+    padding: 30px 15px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    #achievements {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none;
+    }
+}

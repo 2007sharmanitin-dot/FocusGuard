@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FocusGuard</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🛡️ FocusGuard</h1>
+        <p>Less Distraction. More Focus.</p>
+
+        <div class="theme-panel">
+            <button onclick="changeTheme('dark')">🌙 Dark</button>
+            <button onclick="changeTheme('light')">☀️ Light</button>
+            <button onclick="changeTheme('neon')">⚡ Neon</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <!-- Focus Timer -->
+
+        <section class="card timer-card">
+
+            <h2>Focus Timer</h2>
+
+            <div class="modes">
+                <button onclick="setTimer(25)">25 Min</button>
+                <button onclick="setTimer(50)">50 Min</button>
+                <button onclick="setTimer(5)">Break</button>
+            </div>
+
+            <div id="timer">25:00</div>
+
+            <progress id="progress" value="0" max="100"></progress>
+
+            <div class="controls">
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()">Pause</button>
+                <button onclick="resetTimer()">Reset</button>
+            </div>
+
+            <p id="status">Ready to focus</p>
+
+            <p>
+                Completed Sessions:
+                <strong id="sessions">0</strong>
+            </p>
+
+        </section>
+
+        <!-- Smart Study Planner -->
+
+        <section class="card">
+
+            <h2>📚 Smart Study Planner</h2>
+
+            <p>Select Your Subjects</p>
+
+            <div class="subject-grid">
+
+                <label class="subject">
+                    <input type="checkbox" value="Mathematics">
+                    Mathematics
+                </label>
+
+                <label class="subject">
+                    <input type="checkbox" value="English">
+                    English
+                </label>
+
+                <label class="subject">
+                    <input type="checkbox" value="Chemistry">
+                    Chemistry
+                </label>
+
+                <label class="subject">
+                    <input type="checkbox" value="Physics">
+                    Physics
+                </label>
+
+                <label class="subject">
+                    <input type="checkbox" value="Python">
+                    Python
+                </label>
+
+                <label class="subject">
+                    <input type="checkbox" value="Java">
+                    Java
+                </label>
+
+            </div>
+
+            <label for="studyMinutes">
+                Available Study Time (Minutes)
+            </label>
+
+            <input
+                type="number"
+                id="studyMinutes"
+                min="1"
+                max="720"
+                placeholder="Example: 60">
+
+            <button class="generate-btn" onclick="generatePlan()">
+                Generate Study Plan
+            </button>
+
+            <div id="studyPlan" aria-live="polite"></div>
+
+        </section>
+
+        <!-- Achievements -->
+
+        <section class="card achievement-card">
+
+            <h2>🏆 Achievements</h2>
+
+            <div id="achievements"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Developed by Nitin | FocusGuard v2.0
+    </footer>
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
